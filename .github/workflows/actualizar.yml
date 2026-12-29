@@ -2,8 +2,8 @@ name: Actualizar radar
 
 on:
   schedule:
-    - cron: "17 15 * * 1"   # lunes 9:17 Guatemala
-    - cron: "17 21 * * 1"   # lunes 15:17 Guatemala (respaldo)
+    - cron: "17 15 * * *"   # todos los días 9:17 Guatemala
+    - cron: "17 21 * * *"   # todos los días 15:17 Guatemala (respaldo)
   workflow_dispatch:
 
 permissions:
@@ -52,7 +52,7 @@ jobs:
               os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
               open(path, "wb").write(data)
               print("descargado", path, len(data))
-          # 2) Cada semana: agrega o reemplaza filas desde la hoja de datos
+          # 2) Cada corrida: agrega o reemplaza filas desde la hoja de datos
           def rows(gid, key):
               text = get(f"https://docs.google.com/spreadsheets/d/{SHEET}/export?format=csv&gid={gid}").decode("utf-8")
               reader = csv.DictReader(io.StringIO(text))
